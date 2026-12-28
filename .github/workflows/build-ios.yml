@@ -27,15 +27,15 @@ jobs:
 
       - name: Resolve Swift packages
         run: |
-          for attempt in 1 2 3; do
-            if xcodebuild -resolvePackageDependencies \\
-              -project foqos.xcodeproj \\
-              -scheme foqos \\
+          for attempt in 1 2 3 4; do
+            if xcodebuild -resolvePackageDependencies \
+              -project foqos.xcodeproj \
+              -scheme foqos \
               -clonedSourcePackagesDirPath SourcePackages; then
               exit 0
             fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "Package resolution failed; retrying in 15 seconds (attempt $((attempt + 1))/3)..."
+            if [ "$attempt" -lt 4 ]; then
+              echo "Package resolution failed; retrying in 15 seconds (retry $attempt/3)..."
               sleep 15
             fi
           done
@@ -44,14 +44,14 @@ jobs:
       - name: Build app
         run: |
           set -o pipefail
-          xcodebuild \\
-            -project foqos.xcodeproj \\
-            -scheme foqos \\
-            -configuration Debug \\
-            -destination 'generic/platform=iOS Simulator' \\
-            -derivedDataPath build \\
-            -clonedSourcePackagesDirPath SourcePackages \\
-            CODE_SIGNING_ALLOWED=NO \\
-            CODE_SIGNING_REQUIRED=NO \\
-            CODE_SIGN_IDENTITY="" \\
+          xcodebuild \
+            -project foqos.xcodeproj \
+            -scheme foqos \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath SourcePackages \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             build
