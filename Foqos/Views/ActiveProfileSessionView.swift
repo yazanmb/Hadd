@@ -138,19 +138,13 @@ struct ActiveProfileSessionView: View {
 
   private var topControls: some View {
     HStack {
-      if #available(iOS 26.0, *) {
-        closeButton
-          .buttonStyle(.glass)
-          .buttonBorderShape(.circle)
-      } else {
-        closeButton
-          .background(.ultraThinMaterial, in: Circle())
-          .overlay {
-            Circle()
-              .strokeBorder(Color.primary.opacity(0.1), lineWidth: 1)
-          }
-          .buttonStyle(ActiveSessionPressStyle())
-      }
+      closeButton
+        .background(.ultraThinMaterial, in: Circle())
+        .overlay {
+          Circle()
+            .strokeBorder(Color.primary.opacity(0.1), lineWidth: 1)
+        }
+        .buttonStyle(ActiveSessionPressStyle())
 
       Spacer()
 
@@ -174,20 +168,13 @@ struct ActiveProfileSessionView: View {
   #if DEBUG
     private var animationTuningControl: some View {
       ZStack {
-        if #available(iOS 26.0, *) {
-          animationTuningButton
-            .buttonStyle(.glass)
-            .buttonBorderShape(.circle)
-        } else {
-          animationTuningButton
-            .background(.ultraThinMaterial, in: Circle())
-            .overlay {
-              Circle()
-                .strokeBorder(Color.primary.opacity(0.1), lineWidth: 1)
-            }
-            .buttonStyle(ActiveSessionPressStyle())
+        animationTuningButton
+        .background(.ultraThinMaterial, in: Circle())
+        .overlay {
+          Circle()
+            .strokeBorder(Color.primary.opacity(0.1), lineWidth: 1)
         }
-      }
+        .buttonStyle(ActiveSessionPressStyle())
       .popover(isPresented: $showingAnimationTuning) {
         ActiveSessionAnimationTuningView(
           settings: $animationSettings,
