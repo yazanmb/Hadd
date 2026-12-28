@@ -1,6 +1,12 @@
 import SwiftUI
 import WidgetKit
 
+enum HaddPalette {
+  static let cobalt = Color(hex: "2563EB")
+  static let lightBackground = Color(hex: "F8FAFC")
+  static let darkBackground = Color(hex: "0B1120")
+}
+
 class ThemeManager: ObservableObject {
   static let shared = ThemeManager()
 
