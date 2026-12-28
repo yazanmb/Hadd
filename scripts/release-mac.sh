@@ -12,8 +12,6 @@ readonly PROJECT="$REPO_ROOT/foqos.xcodeproj"
 readonly SCHEME="Foqos Mac"
 readonly VERSION_CONFIG="$REPO_ROOT/Config/MacRelease.xcconfig"
 readonly EXPORT_OPTIONS="$REPO_ROOT/Config/MacReleaseExportOptions.plist"
-readonly APPCAST_FILE="$REPO_ROOT/appcast-macos.xml"
-readonly INFO_PLIST="$REPO_ROOT/FoqosMac/Info.plist"
 readonly DMG_BACKGROUND="$REPO_ROOT/Config/DMG/background.png"
 readonly TEAM_ID="YR54789JNV"
 readonly DEVELOPER_ID_NAME="Developer ID Application: Ali Waseem ($TEAM_ID)"
@@ -22,7 +20,6 @@ readonly RELEASE_BRANCH="main"
 VERSION="${VERSION:-}"
 BUILD_NUMBER="${BUILD_NUMBER:-}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-foqos-notary}"
-SPARKLE_KEY_ACCOUNT="${SPARKLE_KEY_ACCOUNT:-ambitionsoftware}"
 GITHUB_REPOSITORY="${GITHUB_REPOSITORY:-awaseem/foqos}"
 RELEASE_NOTES_FILE="${RELEASE_NOTES_FILE:-}"
 
@@ -64,7 +61,7 @@ require_clean_release_branch() {
 validate_source_changes() {
   local unexpected_paths
   unexpected_paths="$({ git status --porcelain | cut -c4- | \
-    grep -v -E '^(Config/MacRelease\.xcconfig|appcast-macos\.xml)$'; } || true)"
+    grep -v -E '^Config/MacRelease\.xcconfig$'; } || true)"
   [[ -z "$unexpected_paths" ]] ||
     fail "Unexpected source changes appeared during release:\n$unexpected_paths"
 }
@@ -76,9 +73,6 @@ validate_source_changes() {
 
 readonly TAG="mac-v$VERSION"
 readonly DMG_NAME="Foqos-for-Mac-$VERSION.dmg"
-readonly FEED_URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/appcast-macos.xml"
-readonly RELEASE_URL="https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
-readonly DOWNLOAD_PREFIX="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/"
 readonly RELEASE_RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)"
 readonly RELEASE_DIR="$REPO_ROOT/.build/mac-release/$TAG-$BUILD_NUMBER-$RELEASE_RUN_ID"
 readonly DERIVED_DATA="$RELEASE_DIR/DerivedData"
@@ -88,10 +82,9 @@ readonly APP_PATH="$EXPORT_PATH/Foqos for Mac.app"
 readonly APP_ZIP="$RELEASE_DIR/Foqos-for-Mac-$VERSION.zip"
 readonly DMG_ROOT="$RELEASE_DIR/DMG"
 readonly DMG_PATH="$RELEASE_DIR/$DMG_NAME"
-readonly APPCAST_DIR="$RELEASE_DIR/Appcast"
 
 for command_name in awk codesign create-dmg cut curl date ditto gh git grep hdiutil lipo plutil \
-  security sed spctl xcodebuild xmllint xcrun; do
+  security sed spctl xcodebuild xcrun; do
   require_command "$command_name"
 done
 
@@ -138,40 +131,18 @@ fi
 
 mkdir -p "$RELEASE_DIR"
 readonly ORIGINAL_VERSION_CONFIG="$RELEASE_DIR/MacRelease.xcconfig.original"
-readonly ORIGINAL_APPCAST="$RELEASE_DIR/appcast-macos.xml.original"
 ditto "$VERSION_CONFIG" "$ORIGINAL_VERSION_CONFIG"
-ditto "$APPCAST_FILE" "$ORIGINAL_APPCAST"
 source_changes_committed="NO"
 
 release_exit() {
   local status="$?"
   if ((status != 0)) && [[ "$source_changes_committed" == "NO" ]]; then
     ditto "$ORIGINAL_VERSION_CONFIG" "$VERSION_CONFIG"
-    ditto "$ORIGINAL_APPCAST" "$APPCAST_FILE"
-    printf 'Restored release version and appcast source files.\n' >&2
+    printf 'Restored release version source file.\n' >&2
   fi
   printf 'Release workspace: %s\n' "$RELEASE_DIR"
 }
 trap release_exit EXIT
-
-step "Resolving Sparkle tools"
-xcodebuild -resolvePackageDependencies \
-  -project "$PROJECT" \
-  -scheme "$SCHEME" \
-  -derivedDataPath "$DERIVED_DATA"
-
-readonly SPARKLE_TOOLS="$DERIVED_DATA/SourcePackages/artifacts/sparkle/Sparkle/bin"
-readonly GENERATE_KEYS="$SPARKLE_TOOLS/generate_keys"
-readonly GENERATE_APPCAST="$SPARKLE_TOOLS/generate_appcast"
-[[ -x "$GENERATE_KEYS" ]] || fail "Sparkle generate_keys tool was not resolved."
-[[ -x "$GENERATE_APPCAST" ]] || fail "Sparkle generate_appcast tool was not resolved."
-
-keychain_public_key="$($GENERATE_KEYS --account "$SPARKLE_KEY_ACCOUNT" -p)"
-app_public_key="$(plutil -extract SUPublicEDKey raw "$INFO_PLIST")"
-[[ "$keychain_public_key" == "$app_public_key" ]] ||
-  fail "The Sparkle Keychain key does not match SUPublicEDKey in FoqosMac/Info.plist."
-[[ "$(plutil -extract SUFeedURL raw "$INFO_PLIST")" == "$FEED_URL" ]] ||
-  fail "SUFeedURL does not match the configured GitHub repository."
 
 step "Updating Mac release version"
 update_xcconfig_value MARKETING_VERSION "$VERSION"
@@ -261,11 +232,6 @@ xcrun stapler validate "$DMG_PATH"
 codesign --verify --verbose=2 "$DMG_PATH"
 spctl --assess --type open --context context:primary-signature --verbose=4 "$DMG_PATH"
 
-step "Generating the signed Sparkle appcast"
-mkdir -p "$APPCAST_DIR"
-ditto "$DMG_PATH" "$APPCAST_DIR/$DMG_NAME"
-ditto "$APPCAST_FILE" "$APPCAST_DIR/appcast-macos.xml"
-
 if [[ -n "$RELEASE_NOTES_FILE" ]]; then
   if [[ "$RELEASE_NOTES_FILE" != /* ]]; then
     RELEASE_NOTES_FILE="$REPO_ROOT/$RELEASE_NOTES_FILE"
@@ -276,27 +242,6 @@ else
   release_notes="$RELEASE_DIR/release-notes.md"
   printf '# Foqos for Mac %s\n\nSee the GitHub release for details.\n' "$VERSION" >"$release_notes"
 fi
-ditto "$release_notes" "$APPCAST_DIR/Foqos-for-Mac-$VERSION.md"
-
-(
-  cd "$APPCAST_DIR"
-  "$GENERATE_APPCAST" \
-    --account "$SPARKLE_KEY_ACCOUNT" \
-    --download-url-prefix "$DOWNLOAD_PREFIX" \
-    --embed-release-notes \
-    --link "$RELEASE_URL" \
-    --maximum-deltas 0 \
-    -o appcast-macos.xml \
-    .
-)
-
-xmllint --noout "$APPCAST_DIR/appcast-macos.xml"
-grep -F "${DOWNLOAD_PREFIX}${DMG_NAME}" "$APPCAST_DIR/appcast-macos.xml" >/dev/null ||
-  fail "Generated appcast does not contain the expected DMG URL."
-grep -F 'sparkle:edSignature=' "$APPCAST_DIR/appcast-macos.xml" >/dev/null ||
-  fail "Generated appcast does not contain a Sparkle signature."
-ditto "$APPCAST_DIR/appcast-macos.xml" "$APPCAST_FILE"
-
 validate_source_changes
 git diff --check
 
@@ -317,12 +262,6 @@ gh release create "$TAG" "$DMG_PATH" \
   --draft \
   --latest=false
 
-step "Publishing the Sparkle appcast"
-git add -- "$APPCAST_FILE"
-git diff --cached --quiet && fail "The Sparkle appcast did not change."
-git commit -m "Update Mac appcast for $VERSION"
-git push origin "$RELEASE_BRANCH"
-
 step "Publishing the GitHub release"
 gh release edit "$TAG" \
   --repo "$GITHUB_REPOSITORY" \
@@ -330,11 +269,8 @@ gh release edit "$TAG" \
   --latest=false
 
 curl --fail --location --head --retry 5 --retry-delay 2 \
-  "${DOWNLOAD_PREFIX}${DMG_NAME}" >/dev/null
-curl --fail --location --retry 5 --retry-delay 2 \
-  "$FEED_URL?build=$BUILD_NUMBER" | xmllint --noout -
+  "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$DMG_NAME" >/dev/null
 
 printf '\nFoqos for Mac %s (%s) is published.\n' "$VERSION" "$BUILD_NUMBER"
-printf 'Release: %s\n' "$RELEASE_URL"
+printf 'Release: https://github.com/%s/releases/tag/%s\n' "$GITHUB_REPOSITORY" "$TAG"
 printf 'DMG: %s\n' "$DMG_PATH"
-printf 'Appcast: %s\n' "$FEED_URL"

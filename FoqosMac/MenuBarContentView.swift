@@ -4,7 +4,6 @@ struct MenuBarContentView: View {
   @EnvironmentObject private var controller: FoqosMacController
   @EnvironmentObject private var filterManager: FoqosFilterManager
   @EnvironmentObject private var onboardingController: FoqosOnboardingWindowController
-  @EnvironmentObject private var updaterController: FoqosUpdaterController
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
@@ -104,14 +103,6 @@ struct MenuBarContentView: View {
 
   private var actions: some View {
     VStack(alignment: .leading, spacing: 0) {
-      MenuActionItem(
-        title: "Check for Updates",
-        isEnabled: updaterController.isConfigured
-      ) {
-        updaterController.checkForUpdates()
-      }
-      .help(updaterHelpText)
-
       MenuActionItem(title: "Refresh State") {
         controller.refreshFromCloud()
         filterManager.refreshStatus()
@@ -126,14 +117,6 @@ struct MenuBarContentView: View {
       .help("Quit Foqos")
     }
     .padding(.horizontal, -8)
-  }
-
-  private var updaterHelpText: String {
-    if updaterController.isConfigured {
-      return "Check GitHub Releases for a newer version of Foqos"
-    }
-
-    return "The Sparkle appcast and signing key have not been configured yet"
   }
 
   private var statusTitle: String {
@@ -285,5 +268,4 @@ struct MenuActionItem: View {
     .environmentObject(FoqosMacController(filterManager: filterManager))
     .environmentObject(filterManager)
     .environmentObject(onboardingController)
-    .environmentObject(FoqosUpdaterController())
 }
