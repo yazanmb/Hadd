@@ -86,8 +86,6 @@ struct SettingsView: View {
           }
         }
 
-        AppIconPicker()
-
         Section("Help & Troubleshooting") {
           Link(destination: URL(string: "https://www.foqos.app/support.html")!) {
             HStack {

@@ -193,7 +193,6 @@
 				Intents/FoqosControlError.swift,
 				Intents/ProfileControlIntent.swift,
 				LiveActivityAssets.xcassets,
-				Models/AppIconOption.swift,
 				Models/FoqosControlState.swift,
 				Models/BlockedProfiles.swift,
 				Models/BlockedProfileSessions.swift,
@@ -1255,7 +1254,6 @@
 		801B20BB2CB363A20073E9E2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "foqos-icon-blue foqos-icon-cat foqos-icon-original foqos-icon-pop";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "foqos-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
@@ -1304,7 +1302,6 @@
 		801B20BC2CB363A20073E9E2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "foqos-icon-blue foqos-icon-cat foqos-icon-original foqos-icon-pop";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "foqos-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;

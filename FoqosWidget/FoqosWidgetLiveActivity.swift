@@ -22,10 +22,6 @@ struct FoqosWidgetAttributes: ActivityAttributes {
       ThemeManager.color(named: themeColorName)
     }
 
-    var appIcon: AppIconOption {
-      AppIconOption.allCases.first { $0.alternateIconName == appIconName } ?? .defaultIcon
-    }
-
     var timer: SessionTimer {
       let focusStart = SessionTimeCalculator.focusStartTime(
         startTime: startTime, breakStartTime: breakStartTime, breakEndTime: breakEndTime,
@@ -98,7 +94,7 @@ struct FoqosWidgetLiveActivity: Widget {
   private func activityIcon(for state: FoqosWidgetAttributes.ContentState, size: CGFloat)
     -> some View
   {
-    Image(state.appIcon.liveActivityAssetName)
+    Image("FoqosStickerLogo")
       .resizable()
       .scaledToFit()
       .frame(width: size, height: size)
@@ -251,7 +247,7 @@ private struct FoqosLiveActivityContentView: View {
             .font(.headline)
             .fontWeight(.bold)
             .foregroundColor(.primary)
-          Image(state.appIcon.liveActivityAssetName)
+          Image("FoqosStickerLogo")
             .resizable()
             .scaledToFit()
             .frame(width: 20, height: 20)
@@ -457,7 +453,6 @@ extension FoqosWidgetAttributes.ContentState {
   fileprivate static var mintCat: FoqosWidgetAttributes.ContentState {
     var state = shortTime
     state.themeColorName = "Mint Fresh"
-    state.appIconName = AppIconOption.cat.alternateIconName
     return state
   }
 
