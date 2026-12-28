@@ -1,6 +1,6 @@
 {
   "fill" : {
-    "solid" : "display-p3:0.94860,0.96783,0.92243,1.00000"
+    "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
   },
   "groups" : [
     {
@@ -10,24 +10,24 @@
         {
           "glass" : false,
           "image-name" : "foqos-logo.png",
-          "name" : "foqos-logo",
+          "name" : "hadd-logo",
           "position" : {
-            "scale" : 1.3,
+            "scale" : 1,
             "translation-in-points" : [
-              3.8999999999999773,
-              1.3000000000000114
+              0,
+              0
             ]
           }
         }
       ],
       "lighting" : "individual",
       "shadow" : {
-        "kind" : "layer-color",
-        "opacity" : 1
+        "kind" : "neutral",
+        "opacity" : 0
       },
       "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+        "enabled" : false,
+        "value" : 0
       }
     }
   ],

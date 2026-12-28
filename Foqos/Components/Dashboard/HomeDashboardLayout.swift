@@ -44,6 +44,7 @@ struct HomeDashboardLayout<Profiles: View, Insights: View>: View {
       } else {
         NavigationStack {
           profiles(false)
+            .haddScreenBackground()
         }
       }
     }

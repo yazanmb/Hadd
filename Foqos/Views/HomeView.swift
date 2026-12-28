@@ -53,6 +53,7 @@ struct HomeView: View {
       onSettingsTapped: { presentation.showSettingsView = true },
       onAlertTapped: presentAlert,
       onGuidedCreationTapped: { presentation.showGuidedProfileCreationView = true },
+      onFocusPresetsTapped: { presentation.showFocusPresetsView = true },
       onAdvancedCreationTapped: { presentation.showNewProfileView = true },
       onInsightsTapped: { presentation.dashboardInsightsContext = $0 },
       onManageProfilesTapped: { presentation.isProfileListPresent = true },

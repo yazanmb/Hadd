@@ -4,6 +4,7 @@ struct HomePresentationState {
   var isProfileListPresent = false
   var showNewProfileView = false
   var showGuidedProfileCreationView = false
+  var showFocusPresetsView = false
   var showStartProfilePicker = false
   var showDonationView = false
   var showSettingsView = false

@@ -76,6 +76,9 @@ struct HomePresentations: ViewModifier {
       ) {
         GuidedBlockedProfileCreationView()
       }
+      .sheet(isPresented: $presentation.showFocusPresetsView) {
+        FocusPresetsView()
+      }
       .sheet(isPresented: $presentation.showStartProfilePicker) {
         StartProfilePickerView(
           profiles: profiles,

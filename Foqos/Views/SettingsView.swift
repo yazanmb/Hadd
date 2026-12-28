@@ -11,11 +11,13 @@ struct SettingsView: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.modelContext) private var context
   @EnvironmentObject var themeManager: ThemeManager
+  @EnvironmentObject var languageManager: LanguageManager
   @EnvironmentObject var requestAuthorizer: RequestAuthorizer
   @EnvironmentObject var strategyManager: StrategyManager
 
   @State private var showResetBlockingAlert = false
   @State private var showDebugView = false
+  @State private var showLanguagePicker = false
 
   private var appVersion: String {
     Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
@@ -25,6 +27,33 @@ struct SettingsView: View {
   var body: some View {
     NavigationStack {
       Form {
+        Section("Language") {
+          Button {
+            showLanguagePicker = true
+          } label: {
+            HStack {
+              Image(systemName: "globe")
+                .foregroundStyle(themeManager.themeColor)
+                .font(.title3)
+
+              VStack(alignment: .leading, spacing: 2) {
+                Text("App Language")
+                  .font(.headline)
+                  .foregroundStyle(.primary)
+                Text("Changes apply immediately")
+                  .font(.caption)
+                  .foregroundStyle(.secondary)
+              }
+
+              Spacer()
+
+              Text(languageManager.language.displayName)
+                .foregroundStyle(.secondary)
+            }
+          }
+          .padding(.vertical, 4)
+        }
+
         Section("Theme") {
           HStack {
             Image(systemName: "paintpalette.fill")
@@ -132,14 +161,6 @@ struct SettingsView: View {
               .font(.subheadline)
             }
           }
-
-          HStack {
-            Text("Made in")
-              .foregroundStyle(.primary)
-            Spacer()
-            Text("Calgary AB 🇨🇦")
-              .foregroundStyle(.secondary)
-          }
         }
 
         Section("Buy NFC Tags") {
@@ -196,6 +217,10 @@ struct SettingsView: View {
       .sheet(isPresented: $showDebugView) {
         DebugView()
       }
+      .sheet(isPresented: $showLanguagePicker) {
+        LanguageSelectionView()
+          .environmentObject(languageManager)
+      }
     }
   }
 }
@@ -203,6 +228,7 @@ struct SettingsView: View {
 #Preview {
   SettingsView()
     .environmentObject(ThemeManager.shared)
+    .environmentObject(LanguageManager.shared)
     .environmentObject(RequestAuthorizer())
     .environmentObject(StrategyManager.shared)
     .modelContainer(for: BlockedProfiles.self, inMemory: true)

@@ -39,6 +39,7 @@ struct foqosApp: App {
   @StateObject private var liveActivityManager = LiveActivityManager.shared
   @StateObject private var themeManager = ThemeManager.shared
   @StateObject private var alertsManager = AlertsManager.shared
+  @StateObject private var languageManager = LanguageManager.shared
 
   init() {
     TimersUtil.registerBackgroundTasks()
@@ -87,6 +88,24 @@ struct foqosApp: App {
         .environmentObject(ratingManager)
         .environmentObject(liveActivityManager)
         .environmentObject(themeManager)
+        .environmentObject(languageManager)
+        // Apply the chosen language and direction immediately, without a restart.
+        .environment(\.locale, languageManager.locale)
+        .environment(\.layoutDirection, languageManager.layoutDirection)
+        .fullScreenCover(
+          isPresented: Binding(
+            get: { !languageManager.hasChosenLanguage },
+            set: { isPresented in
+              if !isPresented { languageManager.hasChosenLanguage = true }
+            }
+          )
+        ) {
+          LanguageSelectionView(isFirstLaunch: true)
+            .interactiveDismissDisabled()
+            .environmentObject(languageManager)
+            .environment(\.locale, languageManager.locale)
+            .environment(\.layoutDirection, languageManager.layoutDirection)
+        }
     }
     .modelContainer(container)
   }

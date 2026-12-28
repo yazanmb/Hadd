@@ -11,6 +11,7 @@ struct HomeDashboardView: View {
   let onSettingsTapped: () -> Void
   let onAlertTapped: (HomeAlert) -> Void
   let onGuidedCreationTapped: () -> Void
+  let onFocusPresetsTapped: () -> Void
   let onAdvancedCreationTapped: () -> Void
   let onInsightsTapped: (DashboardInsightsContext) -> Void
   let onManageProfilesTapped: () -> Void
@@ -49,6 +50,9 @@ struct HomeDashboardView: View {
         )
 
         HomeAlertsView(alerts: alerts, onAlertTapped: onAlertTapped)
+          .padding(.horizontal, 16)
+
+        focusPresetsEntry
           .padding(.horizontal, 16)
 
         if profiles.isEmpty {
@@ -103,6 +107,44 @@ struct HomeDashboardView: View {
     .padding(.top, 1)
     .navigationTitle("Home")
     .toolbar(.hidden, for: .navigationBar)
+  }
+
+  private var focusPresetsEntry: some View {
+    Button(action: onFocusPresetsTapped) {
+      HStack(spacing: 12) {
+        Image(systemName: "sparkles")
+          .font(.headline)
+          .foregroundStyle(HaddPalette.cobalt)
+          .frame(width: 38, height: 38)
+          .background(
+            HaddPalette.cobalt.opacity(0.12),
+            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+          )
+
+        VStack(alignment: .leading, spacing: 2) {
+          Text("Focus Presets")
+            .font(.headline)
+            .foregroundStyle(.primary)
+          Text("Study, work, prayer and sleep modes")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+
+        Spacer()
+
+        Image(systemName: "chevron.forward")
+          .font(.caption)
+          .foregroundStyle(.secondary)
+      }
+      .padding(14)
+      .background(
+        Color(.secondarySystemGroupedBackground),
+        in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+      )
+      .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel("Focus Presets")
   }
 
   private var profileInsights: some View {
@@ -173,6 +215,7 @@ private struct HomeDashboardPreview: View {
       onSettingsTapped: {},
       onAlertTapped: { _ in },
       onGuidedCreationTapped: {},
+      onFocusPresetsTapped: {},
       onAdvancedCreationTapped: {},
       onInsightsTapped: { _ in },
       onManageProfilesTapped: {},
