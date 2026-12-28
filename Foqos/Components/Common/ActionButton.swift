@@ -50,7 +50,7 @@ struct ActionButton: View {
         .frame(height: 40)
     }
     .modifier(
-      GlassProminentIfAvailable(
+      ActionButtonBackground(
         backgroundColor: backgroundColor ?? Color.indigo,
         isLoading: isLoading,
         isDisabled: isDisabled
@@ -60,27 +60,18 @@ struct ActionButton: View {
   }
 }
 
-private struct GlassProminentIfAvailable: ViewModifier {
+private struct ActionButtonBackground: ViewModifier {
   let backgroundColor: Color
   let isLoading: Bool
   let isDisabled: Bool
 
   func body(content: Content) -> some View {
-    Group {
-      if #available(iOS 26.0, *) {
-        content
-          .frame(height: 50)
-          .buttonStyle(.glassProminent)
-          .tint(backgroundColor)
-      } else {
-        content
-          .background(backgroundColor)
-          .opacity((isLoading || isDisabled) ? 0.6 : 1.0)
-          .clipShape(Capsule())
-          .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
-          .padding(.horizontal, 20)
-      }
-    }
+    content
+      .background(backgroundColor)
+      .opacity((isLoading || isDisabled) ? 0.6 : 1.0)
+      .clipShape(Capsule())
+      .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 2)
+      .padding(.horizontal, 20)
   }
 }
 
