@@ -30,7 +30,6 @@
 		F0A300092F80000300000001 /* FilterRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0A300012F80000300000001 /* FilterRules.swift */; };
 		F0A400022F80000400000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0A400012F80000400000001 /* Assets.xcassets */; };
 		F0A400042F80000400000001 /* foqos-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F0A400032F80000400000001 /* foqos-icon.icon */; };
-		F0B100012F90000100000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F0B100032F90000100000001 /* Sparkle */; };
 		F0C100012FA0000100000001 /* TLSClientHelloParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C100022FA0000100000001 /* TLSClientHelloParser.swift */; };
 		F0C663012FA0000100000001 /* WebFlowDecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C663022FA0000100000001 /* WebFlowDecision.swift */; };
 		F0C1000C2FA0000100000001 /* FilterRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0A300012F80000300000001 /* FilterRules.swift */; };
@@ -449,7 +448,6 @@
 			files = (
 				F0A200122F80000200000001 /* SystemExtensions.framework in Frameworks */,
 				F0A200052F80000200000001 /* NetworkExtension.framework in Frameworks */,
-				F0B100012F90000100000001 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -737,7 +735,6 @@
 			);
 			name = "Foqos Mac";
 			packageProductDependencies = (
-				F0B100032F90000100000001 /* Sparkle */,
 			);
 			productName = "Foqos for Mac";
 			productReference = F0A100022F80000100000001 /* Foqos for Mac.app */;
@@ -843,7 +840,6 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				8021D2462D61837E00A92114 /* XCRemoteSwiftPackageReference "CodeScanner" */,
-				F0B100022F90000100000001 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 801B20962CB363A10073E9E2 /* Products */;
@@ -1888,14 +1884,6 @@
 				minimumVersion = 2.5.2;
 			};
 		};
-		F0B100022F90000100000001 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.9.5;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1903,11 +1891,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 8021D2462D61837E00A92114 /* XCRemoteSwiftPackageReference "CodeScanner" */;
 			productName = CodeScanner;
-		};
-		F0B100032F90000100000001 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F0B100022F90000100000001 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

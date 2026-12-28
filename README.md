@@ -193,9 +193,8 @@ locally, so no GitHub Actions workflow needs permission to bypass `main` branch 
 
 ### Mac Releases
 
-Foqos for Mac is distributed as a notarized DMG attached to a GitHub release. Sparkle reads
-`appcast-macos.xml` from the repository's `main` branch and downloads signed updates from GitHub
-Releases.
+Foqos for Mac is distributed as a notarized DMG attached to a GitHub release. Install updates by
+downloading a newer DMG from GitHub Releases.
 
 The release Mac needs:
 
@@ -203,7 +202,6 @@ The release Mac needs:
 - The `Foqos Mac Developer ID` and `Foqos Filter Developer ID` provisioning profiles
 - GitHub CLI authentication for `awaseem/foqos`
 - [`create-dmg`](https://github.com/create-dmg/create-dmg) for the Finder installation layout
-- The Sparkle private key in the login Keychain under account `ambitionsoftware`
 - A notarytool Keychain profile named `foqos-notary`
 
 Install the DMG layout tool with Homebrew if necessary:
@@ -225,9 +223,6 @@ password:
 xcrun notarytool store-credentials foqos-notary
 ```
 
-The Sparkle private key must be backed up outside the repository. Never add the exported key to
-Git, a release asset, or the app bundle.
-
 Run releases from a clean, up-to-date `main` branch:
 
 ```bash
@@ -248,14 +243,13 @@ make mac-release VERSION=0.1.0 RELEASE_NOTES_FILE=release-notes.md
 
 The command validates the release environment, updates both Mac targets from
 `Config/MacRelease.xcconfig`, builds a universal Developer ID app, notarizes the app and DMG,
-adds the drag-to-Applications Finder layout, updates the signed Sparkle appcast, and publishes a
-`mac-vx.y.z` GitHub release. Mac releases are not marked as GitHub's repository-wide “Latest”
-release, so they do not replace the current iOS release badge.
+adds the drag-to-Applications Finder layout, and publishes a `mac-vx.y.z` GitHub release. Mac
+releases are not marked as GitHub's repository-wide “Latest” release, so they do not replace the
+current iOS release badge.
 
 Release artifacts are retained under `.build/mac-release/`, which is ignored by Git. If the
-command fails before committing the Mac version, it restores the version and appcast source files
-automatically. If it fails after pushing the version, inspect the draft GitHub release before
-retrying. Do not publish a release unless its appcast entry and DMG are both present.
+command fails before committing the Mac version, it restores the version source file automatically.
+If it fails after pushing the version, inspect the draft GitHub release before retrying.
 
 ### Project Structure
 
