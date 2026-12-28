@@ -167,21 +167,20 @@ struct ActiveProfileSessionView: View {
 
   #if DEBUG
     private var animationTuningControl: some View {
-      ZStack {
-        animationTuningButton
+      animationTuningButton
         .background(.ultraThinMaterial, in: Circle())
         .overlay {
           Circle()
             .strokeBorder(Color.primary.opacity(0.1), lineWidth: 1)
         }
         .buttonStyle(ActiveSessionPressStyle())
-      .popover(isPresented: $showingAnimationTuning) {
-        ActiveSessionAnimationTuningView(
-          settings: $animationSettings,
-          tint: themeManager.themeColor
-        )
-        .presentationCompactAdaptation(.popover)
-      }
+        .popover(isPresented: $showingAnimationTuning) {
+          ActiveSessionAnimationTuningView(
+            settings: $animationSettings,
+            tint: themeManager.themeColor
+          )
+            .presentationCompactAdaptation(.popover)
+        }
     }
 
     private var animationTuningButton: some View {
