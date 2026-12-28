@@ -1,12 +1,5 @@
 import SwiftUI
 
-/// Brand colors for Hadd.
-enum HaddPalette {
-  static let cobalt = Color(hex: "2563EB")
-  static let lightBackground = Color(hex: "F8FAFC")
-  static let darkBackground = Color(hex: "0B1120")
-}
-
 extension Color {
   static let haddCobalt = HaddPalette.cobalt
 }
