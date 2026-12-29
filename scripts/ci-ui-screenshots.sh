@@ -44,4 +44,16 @@ cat summary.txt || true
 xcrun xcresulttool export attachments --path shots.xcresult --output-path ui-shots
 echo "export exit code: $?"
 
-find ui-shots screenshots -type f | head -80
+# Shrink the images so the artifact stays small and quick to download.
+rm -rf shots-small
+mkdir -p shots-small
+i=0
+for f in ui-shots/*.png screenshots/live-*.png screenshots/*.png; do
+  [ -f "$f" ] || continue
+  i=$((i+1))
+  base=$(echo "$f" | tr '/' '-')
+  sips -s format jpeg -Z 900 "$f" --out "shots-small/$base.jpg" >/dev/null 2>&1 || true
+done
+echo "small images: $(ls shots-small | wc -l)"
+
+find ui-shots screenshots shots-small -type f | head -80

@@ -43,8 +43,7 @@ jobs:
         with:
           name: simulator-screenshots
           path: |
-            screenshots
-            ui-shots
+            shots-small
             log-ui-tests.txt
             summary.txt
           if-no-files-found: warn
