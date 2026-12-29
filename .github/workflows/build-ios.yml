@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -31,8 +31,11 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Run in simulator and take screenshots
+      - name: Screenshot the launch screen
         run: bash scripts/ci-sim-screenshots.sh
+
+      - name: Walk through the app and take screenshots
+        run: bash scripts/ci-ui-screenshots.sh
 
       - name: Upload screenshots
         if: always()

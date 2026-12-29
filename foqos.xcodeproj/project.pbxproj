@@ -344,6 +344,11 @@
 			path = foqosTests;
 			sourceTree = "<group>";
 		};
+		AA00000A2F0B00000000000A /* foqosUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = foqosUITests;
+			sourceTree = "<group>";
+		};
 		80FF38902D80DB540032BC5E /* FoqosWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -475,6 +480,7 @@
 				F0B100062F90000100000001 /* Config */,
 				801B20972CB363A10073E9E2 /* Foqos */,
 				80AA00012F00000100000001 /* foqosTests */,
+				AA00000A2F0B00000000000A /* foqosUITests */,
 				F0C100042FA0000100000001 /* FoqosMacTests */,
 				80FF38902D80DB540032BC5E /* FoqosWidget */,
 				8017130C2DE6C78C00B77FE1 /* FoqosDeviceMonitor */,
@@ -622,6 +628,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				80AA00012F00000100000001 /* foqosTests */,
+				AA00000A2F0B00000000000A /* foqosUITests */,
 			);
 			name = foqosTests;
 			packageProductDependencies = (
@@ -642,6 +649,9 @@
 			);
 			dependencies = (
 				801B20B22CB363A20073E9E2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA00000A2F0B00000000000A /* foqosUITests */,
 			);
 			name = foqosUITests;
 			packageProductDependencies = (
