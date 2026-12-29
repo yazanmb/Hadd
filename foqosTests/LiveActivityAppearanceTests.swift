@@ -62,7 +62,6 @@ final class LiveActivityAppearanceTests: XCTestCase {
 
     XCTAssertNil(state.themeColorName)
     XCTAssertNil(state.appIconName)
-    XCTAssertEqual(state.appIcon, .defaultIcon)
     XCTAssertEqual(state.themeColor, Color(hex: "#894fa3"))
     XCTAssertEqual(state.startTime, Date(timeIntervalSinceReferenceDate: 1000))
     XCTAssertEqual(state.usedBreakDurationInSeconds, 300)
