@@ -1,9 +1,9 @@
 #!/bin/bash
-# Runs the screenshot UI test on a simulator and exports the images.
+# Runs the screenshot UI test on a simulator and exports the images to ui-shots.
 set -x
 
-rm -rf shots.xcresult screenshots
-mkdir -p screenshots
+rm -rf shots.xcresult ui-shots
+mkdir -p ui-shots screenshots
 
 DEVICE_ID=$(xcrun simctl list devices available | grep -E " iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
 echo "DEVICE_ID=$DEVICE_ID"
@@ -18,9 +18,13 @@ xcodebuild test \
   -derivedDataPath build \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
-  CODE_SIGN_IDENTITY="" || true
+  CODE_SIGN_IDENTITY=""
 
-xcrun xcresulttool export attachments --path shots.xcresult --output-path screenshots || \
-  xcrun xcresulttool export --type directory --format json --path shots.xcresult --output-path screenshots || true
+echo "xcodebuild exit code: $?"
 
-find screenshots -type f | head -60
+xcrun xcresulttool get test-results summary --path shots.xcresult || true
+
+xcrun xcresulttool export attachments --path shots.xcresult --output-path ui-shots
+echo "export exit code: $?"
+
+find ui-shots -type f | head -60
