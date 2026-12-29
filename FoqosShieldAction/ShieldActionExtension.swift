@@ -3,7 +3,7 @@ import ManagedSettings
 import OSLog
 
 private let log = Logger(
-  subsystem: "com.yourname.hadd",
+  subsystem: "com.yazanmb.hadd",
   category: "SoftUnblockShieldAction"
 )
 

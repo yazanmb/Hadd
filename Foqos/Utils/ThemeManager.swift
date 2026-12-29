@@ -37,7 +37,7 @@ class ThemeManager: ObservableObject {
   private static let defaultColorName = "Hadd Cobalt"
 
   @AppStorage(
-    "foqosThemeColorName", store: UserDefaults(suiteName: "group.com.yourname.hadd"))
+    "foqosThemeColorName", store: UserDefaults(suiteName: "group.com.yazanmb.hadd"))
   private var themeColorName: String = defaultColorName
 
   var selectedColorName: String {

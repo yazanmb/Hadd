@@ -29,7 +29,7 @@ final class FoqosFilterManager: NSObject, ObservableObject {
     }
   }
 
-  static let extensionIdentifier = "com.yourname.hadd.mac.filter"
+  static let extensionIdentifier = "com.yazanmb.hadd.mac.filter"
 
   @Published private(set) var status: Status = .unknown {
     didSet {

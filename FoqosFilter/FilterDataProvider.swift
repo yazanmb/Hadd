@@ -5,7 +5,7 @@ import OSLog
 
 final class FilterDataProvider: NEFilterDataProvider {
   private let logger = Logger(
-    subsystem: "com.yourname.hadd.mac.filter",
+    subsystem: "com.yazanmb.hadd.mac.filter",
     category: "filter"
   )
   private let stateLock = NSLock()

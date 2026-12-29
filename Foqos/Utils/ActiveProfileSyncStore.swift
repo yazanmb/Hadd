@@ -3,7 +3,7 @@ import OSLog
 
 enum ActiveProfileSyncStore {
   private static let log = Logger(
-    subsystem: "com.yourname.hadd", category: "ActiveProfileSync")
+    subsystem: "com.yazanmb.hadd", category: "ActiveProfileSync")
 
   static func publish(
     session: SharedData.SessionSnapshot?,

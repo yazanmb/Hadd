@@ -35,8 +35,8 @@ final class MacDiagnostics: @unchecked Sendable {
   private let maxBytes: Int
   private let retention: TimeInterval
   private let now: () -> Date
-  private let queue = DispatchQueue(label: "com.yourname.hadd.diagnostics", qos: .utility)
-  private let logger = Logger(subsystem: "com.yourname.hadd.mac", category: "diagnostics")
+  private let queue = DispatchQueue(label: "com.yazanmb.hadd.diagnostics", qos: .utility)
+  private let logger = Logger(subsystem: "com.yazanmb.hadd.mac", category: "diagnostics")
   private let launchID = UUID().uuidString
   private var sequence = 0
   private var currentFile: URL?

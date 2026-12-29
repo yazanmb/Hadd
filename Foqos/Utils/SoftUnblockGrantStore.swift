@@ -10,7 +10,7 @@ enum SoftUnblockGrantStore {
   }
 
   private static let suite = UserDefaults(
-    suiteName: "group.com.yourname.hadd"
+    suiteName: "group.com.yazanmb.hadd"
   )!
 
   private static let activeSessionKey = "softUnblock.activeSession"
