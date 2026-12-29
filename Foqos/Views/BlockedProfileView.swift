@@ -251,10 +251,6 @@ struct BlockedProfileView: View {
           }
         }
 
-        if #available(iOS 26.0, *) {
-          ToolbarSpacer(.flexible, placement: .topBarTrailing)
-        }
-
         if !isBlocking {
           ToolbarItem(placement: .topBarTrailing) {
             Button(action: { saveProfile() }) {
