@@ -55,7 +55,7 @@ struct IntroStepper: View {
         // Next/Continue button
         Button(action: onNext) {
           HStack {
-            Text(nextButtonTitle)
+            Text(LocalizedStringKey(nextButtonTitle))
               .font(.system(size: 16, weight: .semibold))
             Image(systemName: "chevron.right")
               .font(.system(size: 14, weight: .semibold))
