@@ -38,7 +38,11 @@ final class ScreenshotUITests: XCTestCase {
             candidate.tap()
             return
         }
-        print("no tappable button found")
+        // Last resort: tap the bottom area where the intro continue button sits.
+        print("coordinate tap")
+        let point = app.coordinate(
+            withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88))
+        point.tap()
     }
 
     func testWalkthrough() throws {
