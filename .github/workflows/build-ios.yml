@@ -45,5 +45,7 @@ jobs:
           path: |
             screenshots
             ui-shots
+            log-ui-tests.txt
+            summary.txt
           if-no-files-found: warn
           include-hidden-files: true

@@ -628,7 +628,6 @@
 			);
 			fileSystemSynchronizedGroups = (
 				80AA00012F00000100000001 /* foqosTests */,
-				AA00000A2F0B00000000000A /* foqosUITests */,
 			);
 			name = foqosTests;
 			packageProductDependencies = (
