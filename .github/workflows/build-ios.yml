@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -17,34 +20,47 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
-      - name: Build app
+      - name: Build the app archive
         run: |
           set -o pipefail
-          xcodebuild \
+          xcodebuild archive \
             -project foqos.xcodeproj \
             -scheme foqos \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Hadd.xcarchive \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
             build
 
-      - name: Screenshot the launch screen
-        run: bash scripts/ci-sim-screenshots.sh
+      - name: Make the IPA file
+        run: |
+          set -e
+          APP_PATH=$(find build/Hadd.xcarchive/Products/Applications -maxdepth 1 -name "*.app" | head -1)
+          echo "app: $APP_PATH"
+          rm -rf ipa && mkdir -p ipa/Payload
+          cp -R "$APP_PATH" ipa/Payload/
+          cd ipa
+          zip -qry ../Hadd.ipa Payload
+          cd ..
+          ls -lh Hadd.ipa
+          unzip -l Hadd.ipa | head -15
 
-      - name: Walk through the app and take screenshots
-        run: bash scripts/ci-ui-screenshots.sh
-
-      - name: Upload screenshots
+      - name: Upload the IPA
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: simulator-screenshots
-          path: |
-            shots-small
-            log-ui-tests.txt
-            summary.txt
-          if-no-files-found: warn
-          include-hidden-files: true
+          name: Hadd-ipa
+          path: Hadd.ipa
+          if-no-files-found: warning
+
+      - name: Attach the IPA to a release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Hadd build ${{ github.run_number }}
+          files: Hadd.ipa
