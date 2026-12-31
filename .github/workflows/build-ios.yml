@@ -55,7 +55,7 @@ jobs:
         with:
           name: Hadd-ipa
           path: Hadd.ipa
-          if-no-files-found: warning
+          if-no-files-found: warn
 
       - name: Attach the IPA to a release
         if: success()
